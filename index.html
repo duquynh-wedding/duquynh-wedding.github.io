@@ -1504,7 +1504,7 @@ button{font:inherit}
 </svg>
 
 <!-- NHAC NEN: dat file i-do.mp3 (hoac I Do.mp3) cung thu muc voi index.html -->
-<audio id="weddingMusic" src="I%20Do.mp3" loop preload="auto" playsinline></audio>
+<audio id="weddingMusic" src="nhac-cuoi.mp3" loop preload="auto" playsinline></audio>
 
 <button class="music-button" id="musicToggle" type="button" aria-label="Bật hoặc tắt nhạc" hidden>♫</button>
 
@@ -1944,8 +1944,17 @@ button{font:inherit}
     if (e && musicToggle.contains(e.target)) return; // nut nhac tu xu ly
     if (musicWanted && music.paused) startMusic();
   }
+  // File nhac-cuoi.mp3 da cat san doan im lang o dau, nen phat tu dau (0 giay)
+  const INTRO_SKIP = 0;
+  function skipIntro() {
+    try { if (music.currentTime < INTRO_SKIP) music.currentTime = INTRO_SKIP; } catch (e) {}
+  }
+  music.addEventListener("loadedmetadata", skipIntro, { once: true });
+  if (music.readyState >= 1) skipIntro();
+
   function startMusic() {
     musicWanted = true;
+    skipIntro();
     let p;
     try { p = music.play(); } catch (e) { p = Promise.reject(e); }
     Promise.resolve(p)
